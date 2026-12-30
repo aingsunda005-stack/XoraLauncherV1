@@ -1,0 +1,6 @@
+{
+  "name": "Nexora Launcher",
+  "description": "Stage 1 foundation project for Nexora Launcher — a real Minecraft Java Edition Android launcher built with Rust, Kotlin, JNI, and C/C++ targeting separate armeabi-v7a and arm64-v8a builds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

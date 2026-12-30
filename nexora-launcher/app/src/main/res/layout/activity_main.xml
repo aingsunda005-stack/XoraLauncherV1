@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/nexora_bg"
+    android:orientation="horizontal"
+    android:padding="16dp">
+
+    <!-- Left Navigation Rail (Landscape-first) -->
+    <LinearLayout
+        android:layout_width="220dp"
+        android:layout_height="match_parent"
+        android:background="@color/nexora_surface"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="@color/nexora_text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvAbiInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="20dp"
+            android:textColor="@color/nexora_text_muted"
+            android:textSize="11sp"
+            android:typeface="monospace" />
+
+        <Button
+            android:id="@+id/navVersions"
+            style="@style/Widget.Nexora.NavButton"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:text="@string/nav_versions" />
+
+        <Button
+            android:id="@+id/navRuntimes"
+            style="@style/Widget.Nexora.NavButton"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:text="@string/nav_runtimes" />
+
+        <Button
+            android:id="@+id/navDownloads"
+            style="@style/Widget.Nexora.NavButton"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:text="@string/nav_downloads" />
+
+        <Button
+            android:id="@+id/navContent"
+            style="@style/Widget.Nexora.NavButton"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:text="@string/nav_content" />
+
+        <Button
+            android:id="@+id/navGraphics"
+            style="@style/Widget.Nexora.NavButton"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:text="@string/nav_graphics" />
+
+        <Button
+            android:id="@+id/navAccounts"
+            style="@style/Widget.Nexora.NavButton"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:text="@string/nav_accounts" />
+
+        <Button
+            android:id="@+id/navLogs"
+            style="@style/Widget.Nexora.NavButton"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:text="@string/nav_logs" />
+    </LinearLayout>
+
+    <!-- Main Workspace -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="16dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="12dp">
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/nexora_text_secondary"
+                android:textSize="13sp" />
+
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="12dp"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnTestJvm"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="8dp"
+                android:text="@string/action_test_jvm" />
+
+            <Button
+                android:id="@+id/btnEnqueueManifest"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="8dp"
+                android:text="@string/action_test_download" />
+
+            <Button
+                android:id="@+id/btnImport"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="8dp"
+                android:text="@string/action_import_file" />
+
+            <Button
+                android:id="@+id/btnRefresh"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="@string/action_refresh" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/accountPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <!-- Microsoft Account Card (Official) -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@color/nexora_surface"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/account_microsoft_title"
+                    android:textColor="@color/nexora_text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="10dp"
+                    android:text="OAuth2 Device Code + Entitlement Check"
+                    android:textColor="@color/nexora_text_secondary"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btnLoginMicrosoft"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:text="@string/account_login_microsoft" />
+            </LinearLayout>
+
+            <!-- Offline Account Card (Local Profile) -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:background="@color/nexora_surface"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/account_offline_title"
+                    android:textColor="@color/nexora_text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etOfflineUsername"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="6dp"
+                    android:autofillHints="username"
+                    android:hint="@string/account_username_hint"
+                    android:inputType="text"
+                    android:maxLength="16"
+                    android:textColor="@color/nexora_text_primary"
+                    android:textColorHint="@color/nexora_text_muted"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnAddOffline"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/account_continue_offline" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/account_offline_warning"
+                    android:textColor="@color/nexora_warning"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@color/nexora_surface"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvOutput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/nexora_text_primary"
+                android:textIsSelectable="true"
+                android:textSize="12sp"
+                android:typeface="monospace" />
+        </ScrollView>
+    </LinearLayout>
+
+</LinearLayout>

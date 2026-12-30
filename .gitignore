@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.nexora-accounts/
+.nexora-renderers/
+.nexora-instances/
+.nexora-controls/
+.nexora-settings/

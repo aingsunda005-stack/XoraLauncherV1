@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nexora Launcher</string>
+    <string name="nav_versions">Versions</string>
+    <string name="nav_runtimes">Runtimes</string>
+    <string name="nav_downloads">Downloads</string>
+    <string name="nav_content">Content</string>
+    <string name="nav_graphics">Graphics &amp; ABI</string>
+    <string name="nav_accounts">Accounts</string>
+    <string name="nav_logs">Logs</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_import_file">Import File</string>
+    <string name="action_test_download">Queue Manifest</string>
+    <string name="action_test_jvm">Test JVM</string>
+    <string name="account_login_microsoft">Login with Microsoft</string>
+    <string name="account_continue_offline">Continue with Offline Account</string>
+    <string name="account_offline_title">Offline Account (Local Profile)</string>
+    <string name="account_microsoft_title">Microsoft Account (Official)</string>
+    <string name="account_offline_warning">Online-mode servers require an official Minecraft Java Edition account via Microsoft Login.</string>
+    <string name="account_username_hint">Username (3–16 chars, A-Z, 0-9, _)</string>
+    <string name="account_create_offline">Add Offline Profile</string>
+</resources>

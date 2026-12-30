@@ -1,0 +1,68 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prototipe Launcher Minecraft Java</title>
+<meta name="claude:search" content="Prototipe interaktif launcher Minecraft Java dengan layar home, pengaturan, dashboard, dan daftar versi. Panel kaca membesar dari ikon pengaturan.">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:border-box;margin:0}
+body{background:#10251d;color:#fff;font:14px system-ui,sans-serif;min-height:100vh;display:grid;place-content:center}
+#wrap{width:min(96vw,960px);aspect-ratio:2;position:relative}
+#app{width:960px;height:480px;position:absolute;transform-origin:0 0;border-radius:32px;overflow:hidden;background:#173429}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.t,#banner,#cap,#panel,#gear,#dash{position:absolute;transition:all .7s cubic-bezier(.7,0,.2,1)}
+#banner{left:0;top:0;width:960px;height:480px;overflow:hidden;background:linear-gradient(#5aa9e6,#bfe3f5)}
+.set #banner,.ver #banner{left:20px;top:20px;width:590px;height:440px;border-radius:24px}
+.dash #banner{opacity:.25}
+.blk{position:absolute;bottom:0;width:80px;background:linear-gradient(#63b04a 0 22px,#8a5a36 22px)}
+.sun{position:absolute;left:70px;top:55px;width:56px;height:56px;background:#ffe27a}
+#name{position:absolute;width:100%;top:32%;text-align:center;font:900 64px/1 ui-monospace,monospace;text-shadow:5px 5px #254a38}
+.set #name,.ver #name{font-size:46px}
+.glass{background:#ffffff30;backdrop-filter:blur(14px) saturate(1.5);border:1px solid #ffffff80;box-shadow:0 12px 30px #0004,inset 0 1px #fff6}
+#cap{left:360px;top:370px;width:240px;height:66px;border-radius:40px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#info{display:none;text-align:left;flex:1;padding-left:28px;text-shadow:0 1px 4px #0008}#info b{font-size:20px;display:block}
+#play{height:50px;width:220px;border-radius:30px;background:#2f9e44;font-weight:800;font-size:20px}
+.set #cap,.ver #cap{left:44px;top:350px;width:542px;height:86px}
+.set #info,.ver #info{display:block}.set #play,.ver #play{width:64px;height:64px;font-size:0;margin-right:11px}.set #play:after,.ver #play:after{content:"▶";font-size:24px}
+.dash #cap{opacity:0;pointer-events:none}
+#panel{left:884px;top:20px;width:56px;height:56px;border-radius:28px;opacity:0;pointer-events:none}
+.set #panel,.ver #panel{left:630px;width:310px;height:440px;border-radius:24px;opacity:1;pointer-events:auto}
+.dash #panel{left:20px;width:220px;height:440px;border-radius:24px;opacity:1;pointer-events:auto}
+#menu{padding:78px 16px 14px;height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px}
+#menu button{flex:none;height:56px;border-radius:16px;background:#ffffff2b;text-align:left;padding:0 18px;font-weight:650}
+#menu button.on{background:#2f9e44}
+#gear{left:884px;top:20px;width:56px;height:56px;border-radius:50%;font-size:30px;z-index:3}
+.set #gear,.ver #gear{transform:rotate(720deg);left:872px;top:28px}.dash #gear{transform:rotate(1080deg);left:172px;top:28px}
+#dash{left:260px;top:20px;width:680px;height:440px;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1.15fr;gap:16px;opacity:0;translate:80px 0;pointer-events:none}
+.dash #dash{opacity:1;translate:0;pointer-events:auto;transition-delay:.25s}
+.card{border-radius:22px;padding:18px;min-height:0;overflow:hidden}.card h3{font-size:17px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #fff3}
+.bars{display:flex;gap:10px;align-items:end;height:100px}.bars i{flex:1;background:#8ce99a;border-radius:5px 5px 0 0}
+svg{width:100%;height:150px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="wrap"><main id="app">
+<div id="banner"><div class="sun"></div><div id="hills"></div><div id="name">MINECRAFT</div></div>
+<div id="cap" class="glass"><div id="info"><b id="vn">Java 1.21.4</b><span id="vs">Ukuran ± 620 MB</span></div><button id="play">▶ Play</button></div>
+<div id="panel" class="glass"><nav id="menu"></nav></div>
+<button id="gear" aria-label="Pengaturan">⚙️</button>
+<section id="dash">
+<div class="card glass"><h3>Today</h3><div class="bars"><i style="height:30%"></i><i style="height:55%"></i><i style="height:40%"></i><i style="height:85%"></i><i style="height:65%"></i></div>2 jam 15 menit dimainkan</div>
+<div class="card glass"><h3>This month</h3><div class="row">Total main<b>42 jam</b></div><div class="row">Sesi<b>27</b></div><div class="row">Hari aktif<b>18</b></div><div class="row">Terlama<b>4 jam</b></div></div>
+<div class="card glass"><h3>Statistik</h3><svg viewBox="0 0 300 150" preserveAspectRatio="none"><polyline fill="none" stroke="#8ce99a" stroke-width="5" points="0,135 50,100 75,70 95,95 130,80 165,90 230,15 260,60 300,40"/></svg></div>
+<div class="card glass"><h3>Most played</h3><div class="row">1.21.4<b>21 jam</b></div><div class="row">1.20.1<b>13 jam</b></div><div class="row">1.16.5<b>5 jam</b></div><div class="row">1.8.9<b>3 jam</b></div></div>
+</section></main></div>
+<script>
+const $=i=>document.getElementById(i),app=$('app'),menu=$('menu');
+$('hills').innerHTML=[90,130,110,70,50,60,90,70,120,160,140,100].map((h,i)=>`<div class="blk" style="left:${i*80}px;height:${h}px"></div>`).join('');
+const vers=[['1.21.4',620],['1.21.1',600],['1.20.6',580],['1.20.1',560],['1.19.4',520],['1.18.2',480],['1.17.1',430],['1.16.5',380],['1.12.2',290],['1.8.9',240],['1.7.10',210]];
+function go(s,on){app.className=s;menu.innerHTML='';
+ const list=s=='ver'?[['← Kembali',()=>go('set')],...vers.map(([v,m])=>['Java '+v,()=>{$('vn').textContent='Java '+v;$('vs').textContent='Ukuran ± '+m+' MB';go('set')}])]
+ :['Dashboard','Game options','Akun','Mod & resource pack','Tampilan'].map(n=>[n,()=>n=='Game options'?toast('Game options belum ada isinya di sketsa'):go('dash',n)]);
+ if(s=='dash')list[0][1]=()=>on=='Dashboard'?go('set'):go('dash','Dashboard');
+ list.forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;if(n==on)b.className='on';b.onclick=f;menu.append(b)});
+ if(s=='dash'){const d=on=='Dashboard';$('dash').style.display=d?'grid':'none';note.textContent=d?'':on+': isi halaman ini belum dirancang'}}
+const note=document.createElement('div');note.style.cssText='position:absolute;left:270px;top:40px;font-size:20px';app.append(note);
+function toast(t){const d=document.createElement('div');d.className='glass';d.textContent=t;d.style.cssText='position:absolute;left:24px;top:24px;padding:12px 18px;border-radius:20px;z-index:9';app.append(d);setTimeout(()=>d.remove(),1800)}
+const clear=()=>note.textContent='';
+$('gear').onclick=()=>{clear();go(app.className?'':'set')};
+$('cap').onclick=e=>e.target.id=='play'?toast('Memulai '+$('vn').textContent+' (simulasi)'):(clear(),go('ver'));
+function fit(){app.style.transform=`scale(${$('wrap').clientWidth/960})`}onresize=fit;go('');fit();
+</script></body></html>

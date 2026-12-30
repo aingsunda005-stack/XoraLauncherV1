@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="file" path="config/" />
+    <exclude domain="file" path="runtime/" />
+    <exclude domain="file" path="minecraft/assets/" />
+    <exclude domain="file" path="minecraft/libraries/" />
+</full-backup-content>

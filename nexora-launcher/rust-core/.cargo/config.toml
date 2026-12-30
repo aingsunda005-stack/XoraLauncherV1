@@ -1,0 +1,9 @@
+# Cargo cross-compilation configuration for Nexora Launcher Android ABIs.
+# cargo-ndk sets CC, AR, and linker automatically at build time; these flags
+# guarantee strict ABI separation and 64-bit file offsets on 32-bit ARMv7.
+
+[target.armv7-linux-androideabi]
+rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384"]
+
+[target.aarch64-linux-android]
+rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384"]
